@@ -1,0 +1,71 @@
+<section class="panel" aria-labelledby="question-title">
+  <div class="panel-heading">
+    <div>
+      <p class="panel-kicker">ZAPYTAJ ASYSTENTA</p>
+      <h2 id="question-title">Czego szukasz?</h2>
+    </div>
+    <span class="step-number">02</span>
+  </div>
+
+  <div class="mode-switch" role="group" aria-label="Wybierz sposób odpowiadania">
+    <button
+      type="button"
+      [class.active]="mode() === 'rag'"
+      [attr.aria-pressed]="mode() === 'rag'"
+      (click)="modeChange.emit('rag')"
+    >
+      Z dokumentów · RAG
+    </button>
+    <button
+      type="button"
+      [class.active]="mode() === 'no-rag'"
+      [attr.aria-pressed]="mode() === 'no-rag'"
+      (click)="modeChange.emit('no-rag')"
+    >
+      Bezpośrednio z PDF
+    </button>
+  </div>
+  <p class="mode-description">
+    {{ mode() === 'rag' ? 'RAG wyszukuje istotne fragmenty tego PDF-u w bazie wektorowej. Najpierw dodaj go do bazy.' : 'Pełny tekst wybranego PDF-u (do 20 000 znaków) trafia bezpośrednio do modelu, bez indeksowania i wyszukiwania RAG.' }}
+  </p>
+
+  <label class="visually-hidden" for="question">Pytanie</label>
+  <textarea
+    id="question"
+    name="question"
+    [ngModel]="question()"
+    (ngModelChange)="questionChange.emit($event)"
+    maxlength="2000"
+    rows="4"
+    placeholder="Wpisz pytanie…"
+  ></textarea>
+  <div class="input-footer">
+    <span>{{ question().length }} / 2000</span>
+    <button
+      class="primary-button ask-button"
+      type="button"
+      [disabled]="!canSubmit()"
+      (click)="questionSubmit.emit()"
+    >
+      {{ searching() ? 'Szukam…' : 'Zapytaj' }}
+      <span aria-hidden="true">↗</span>
+    </button>
+  </div>
+
+  @if (answer(); as result) {
+    <div class="answer-card" aria-live="polite">
+      <div class="answer-heading">
+        <span class="answer-label">{{ result.mode === 'RAG' ? 'ODPOWIEDŹ Z RAG' : 'ODPOWIEDŹ Z PDF · BEZ RAG' }}</span>
+      </div>
+      <p class="answer-text">{{ result.answer }}</p>
+      @if (result.sources.length > 0) {
+        <div class="sources">
+          <span class="sources-title">ŹRÓDŁA</span>
+          @for (source of result.sources; track source) {
+            <span class="source-chip">{{ source }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

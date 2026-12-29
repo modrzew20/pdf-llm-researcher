@@ -1,0 +1,52 @@
+<section class="panel" aria-labelledby="upload-title">
+  <div class="panel-heading">
+    <div>
+      <p class="panel-kicker">BAZA WIEDZY</p>
+      <h2 id="upload-title">Wybierz dokument</h2>
+    </div>
+    <span class="step-number">01</span>
+  </div>
+
+  <input
+    id="pdfFile"
+    class="visually-hidden"
+    type="file"
+    accept=".pdf,application/pdf"
+    (change)="onFileInput($event)"
+  />
+  <label class="drop-zone" for="pdfFile">
+    <span class="upload-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4h14v-4" />
+      </svg>
+    </span>
+    <strong>Wybierz plik PDF</strong>
+    <span>lub kliknij, aby przeglądać pliki</span>
+    <span class="file-limit">PDF · maksymalnie 10 MB</span>
+  </label>
+
+  @if (selectedFile(); as file) {
+    <div class="selected-file" aria-live="polite">
+      <span class="pdf-chip">PDF</span>
+      <span class="file-name">{{ file.name }}</span>
+      <span class="file-size">{{ (file.size / 1024 / 1024).toFixed(1) }} MB</span>
+    </div>
+  }
+
+  <button
+    class="primary-button upload-button"
+    type="button"
+    [disabled]="!selectedFile() || uploading()"
+    (click)="uploadRequested.emit()"
+  >
+    {{ uploading() ? 'Indeksowanie dokumentu…' : 'Dodaj do bazy RAG' }}
+    <span aria-hidden="true">↗</span>
+  </button>
+
+  @if (uploadResult(); as result) {
+    <div class="success-message" role="status">
+      <span class="success-mark" aria-hidden="true">✓</span>
+      <span><strong>{{ result.filename }}</strong> dodany do RAG · {{ result.chunksIndexed }} fragmentów</span>
+    </div>
+  }
+</section>

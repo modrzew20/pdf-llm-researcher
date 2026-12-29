@@ -1,0 +1,54 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PDF LLM Researcher — strona główna">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>PDF LLM <span class="brand-light">Researcher</span></span>
+    </a>
+    <div class="local-badge"><span class="status-dot"></span> TYLKO LOKALNIE</div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span> TWOJE DOKUMENTY, TWOJE ODPOWIEDZI</p>
+      <h1>Wiedza z dokumentów.<br /><span>Bez szukania.</span></h1>
+      <p class="hero-copy">
+        Wybierz PDF i porównaj odpowiedź z pełnej treści przekazanej modelowi bezpośrednio
+        z odpowiedzią opartą na fragmentach odnalezionych przez RAG.
+      </p>
+    </section>
+
+    <div class="workspace">
+      <app-document-upload
+        [selectedFile]="selectedFile()"
+        [uploadResult]="uploadResult()"
+        [uploading]="uploading()"
+        (fileSelected)="onFileSelected($event)"
+        (uploadRequested)="uploadDocument()"
+      />
+      <app-research-chat
+        [question]="question()"
+        [mode]="mode()"
+        [answer]="answer()"
+        [canSubmit]="canSubmit()"
+        [searching]="searching()"
+        (questionChange)="onQuestionChanged($event)"
+        (modeChange)="onModeChanged($event)"
+        (questionSubmit)="submitQuestion()"
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <div class="error-message" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <aside class="local-note">
+      <span class="note-icon" aria-hidden="true">i</span>
+      <p>Tryb lokalny bez logowania. Dokumenty są indeksowane pod wspólnym użytkownikiem <code>local</code>.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>PDF LLM Researcher</span>
+    <span>Spring AI · Ollama · pgvector</span>
+  </footer>
+</div>
