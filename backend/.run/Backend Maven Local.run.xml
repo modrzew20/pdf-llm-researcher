@@ -1,0 +1,48 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Backend (local)" type="MavenRunConfiguration" factoryName="Maven">
+    <MavenSettings>
+      <option name="myGeneralSettings">
+        <MavenGeneralSettings>
+          <option name="mavenHome" value="Bundled (Maven 3)" />
+          <option name="userSettingsFile" value="" />
+        </MavenGeneralSettings>
+      </option>
+      <option name="myRunnerSettings">
+        <MavenRunnerSettings>
+          <option name="jreName" value="Project JDK" />
+          <option name="vmOptions" value="" />
+        </MavenRunnerSettings>
+      </option>
+      <option name="myMavenSettings">
+        <MavenSettings>
+          <option name="myLocalRepository" value="" />
+        </MavenSettings>
+      </option>
+    </MavenSettings>
+    <RunnerParameters>
+      <option name="profiles">
+        <set />
+      </option>
+      <option name="goals">
+        <list>
+          <option value="spring-boot:run" />
+        </list>
+      </option>
+      <option name="pomFileName" value="$PROJECT_DIR$/pom.xml" />
+      <option name="profilesMap">
+        <map />
+      </option>
+      <option name="projectsCmdOptionValues" />
+      <option name="workingDirPath" value="$PROJECT_DIR$" />
+      <option name="vmOptions" value="" />
+      <option name="runnerParameters" value="" />
+      <option name="envs">
+        <map>
+          <entry key="OLLAMA_BASE_URL" value="http://127.0.0.1:11435" />
+        </map>
+      </option>
+      <option name="passParentEnv" value="true" />
+    </RunnerParameters>
+    <method v="2" />
+  </configuration>
+</component>
